@@ -65,3 +65,12 @@ flowchart LR
 <img width="1737" height="735" alt="FireShot Capture 646 - i-041f880c5d341621c session - Session Manager - システムマネージャー - New Pr_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/39784014-b66c-48c3-83bb-bfe9cdb6500c" />
 <img width="1737" height="735" alt="FireShot Capture 647 -  -  secure-myalb-x7qqmofbm4oh-757795011 ap-northeast-1 elb amazonaws com" src="https://github.com/user-attachments/assets/c0697bce-c635-4b7e-8366-45712769253e" />
 <img width="1737" height="735" alt="FireShot Capture 648 - インスタンス - EC2 - New Project_ -  562984408789-qirshxud ap-northeast-1 console aws amazon com" src="https://github.com/user-attachments/assets/62d0bff7-c503-4c33-acff-690575b3442a" />
+
+
+
+6. 学習上の位置づけと本番適用に向けた改善点
+
+本リポジトリは「Session ManagerによるSSH（22番ポート）閉鎖とAuto Scalingの挙動検証」を目的とした基礎検証編として構築しました。
+実際の本番環境へ適用する場合は、さらに以下のセキュリティ・運用強化が必要であると認識しており、発展編（aws-terraform-closed-network-monitoring）にて実装・検証を行っています。
+• ネットワークの完全プライベート化: 検証コスト削減のためEC2をパブリックサブネットへ配置していますが、本番環境ではEC2をプライベートサブネットへ配置し、外部公開はALBのみに限定する構成とします。
+• 秘匿情報の管理: データベース等の認証情報を扱う場合は、コードや環境変数に直書きせず AWS Secrets Manager 等で暗号化・ローテーション管理を行います。
