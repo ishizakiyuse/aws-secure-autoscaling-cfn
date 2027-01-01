@@ -72,7 +72,7 @@ flowchart LR
 
 ## 6. 学習上の位置づけと本番適用に向けた改善点
 
-本リポジトリは「Session ManagerによるSSH（22番ポート）閉鎖とAuto Scalingの自己修復挙動の検証」を目的とした**基礎検証編**として構築しました。実際の本番環境へ適用する際は、セキュリティと運用保守性をさらに高めるため、以下の設計改善が必要であると認識しております（発展編である [aws-terraform-closed-network-monitoring](ここにさっきコピーしたURLを貼り付け)にて実装済みです）。
+本リポジトリは「Session ManagerによるSSH（22番ポート）閉鎖とAuto Scalingの自己修復挙動の検証」を目的とした**基礎検証編**として構築しました。実際の本番環境へ適用する際は、セキュリティと運用保守性をさらに高めるため、以下の設計改善が必要であると認識しております（発展編である [aws-terraform-closed-network-monitoring](https://github.com/ishizakiyuse/-aws-terraform-closed-network-monitoring)にて実装済みです）。
 
 1. **ネットワークの完全プライベート化（外部公開面の最小化）**
    * **現状の課題**: 検証コスト（NAT Gateway費用）を抑えるため、EC2インスタンスをパブリックサブネットへ配置し、パブリックIPを付与しています。
